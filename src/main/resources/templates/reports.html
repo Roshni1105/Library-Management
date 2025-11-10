@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Reports</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="topnav">
+    <a href="/">Home</a>
+    <a href="/books">Books</a>
+    <a href="/members">Members</a>
+    <a href="/transactions">Transactions</a>
+    <a href="/reports">Reports</a>
+  </div>
+  <div class="container">
+    <h2>Reports</h2>
+    <ul>
+      <li>Total books: <span th:text="${totalBooks}"></span></li>
+      <li>Total members: <span th:text="${totalMembers}"></span></li>
+      <li>Borrowed books: <span th:text="${borrowed}"></span></li>
+      <li>Total transactions: <span th:text="${totalTx}"></span></li>
+    </ul>
+  </div>
+</body>
+</html>

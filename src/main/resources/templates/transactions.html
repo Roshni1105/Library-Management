@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Transactions</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="topnav">
+    <a href="/">Home</a>
+    <a href="/books">Books</a>
+    <a href="/members">Members</a>
+    <a href="/transactions">Transactions</a>
+    <a href="/reports">Reports</a>
+  </div>
+  <div class="container">
+    <h2>Transactions</h2>
+
+    <h3>Borrow (manual entry)</h3>
+    <form action="/transactions/borrow" method="post">
+      <input name="memberName" placeholder="Member name (text)" required />
+      <input name="bookTitle" placeholder="Book title (text)" required />
+      <button type="submit">Borrow</button>
+    </form>
+
+    <h3>Transactions List</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Member</th><th>Book</th><th>Issue Date</th><th>Return Date</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr th:each="t : ${transactions}">
+          <td th:text="${t.id}"></td>
+          <td th:text="${t.memberName}"></td>
+          <td th:text="${t.bookTitle}"></td>
+          <td th:text="${t.issueDate}"></td>
+          <td th:text="${t.returnDate}"></td>
+          <td>
+            <form action="/transactions/return" method="post">
+              <input type="hidden" name="txId" th:value="${t.id}"/>
+              <button type="submit">Return</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

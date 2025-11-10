@@ -1,0 +1,9 @@
+package com.library.management.repository;
+
+import com.library.management.model.TransactionRecord;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface TransactionRepository extends JpaRepository<TransactionRecord, Long> {
+    List<TransactionRecord> findByMemberName(String memberName);
+}

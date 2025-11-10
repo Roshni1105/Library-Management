@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Books</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="topnav">
+    <a href="/">Home</a>
+    <a href="/books">Books</a>
+    <a href="/members">Members</a>
+    <a href="/transactions">Transactions</a>
+    <a href="/reports">Reports</a>
+  </div>
+  <div class="container">
+    <h2>Books</h2>
+    <form method="get" action="/books">
+      <input type="text" name="q" placeholder="Search by title"/>
+      <button type="submit">Search</button>
+    </form>
+
+    <h3>Add Book</h3>
+    <form action="/books/add" method="post">
+      <input name="title" placeholder="Title" required />
+      <input name="author" placeholder="Author" required />
+      <button type="submit">Add</button>
+    </form>
+
+    <table>
+      <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Available</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr th:each="b : ${books}">
+          <td th:text="${b.id}"></td>
+          <td th:text="${b.title}"></td>
+          <td th:text="${b.author}"></td>
+          <td th:text="${b.available}"></td>
+          <td>
+            <form action="/books/delete" method="post" style="display:inline">
+              <input type="hidden" name="id" th:value="${b.id}"/>
+              <button type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
